@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#160b29,#4b194d,#a83c70);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ffb6d5;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    padding: 30px 22px;
+    text-align: center;
+    border: 1px solid #ffb6d5;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px #ff69b455;
+    color: white;
+}
+
+h1 {
+    color: #ffc3df;
+    font-size: 29px;
+}
+
+.year {
+    font-size: 55px;
+    font-weight: bold;
+    color: #ffd1e7;
+    text-shadow: 0 0 20px #ff69b4;
+    margin: 20px 0;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg,#ff6fae,#d84d9b);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px 5px;
+    box-shadow: 0 5px 15px #ff69b455;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.greeting {
+    display: none;
+    animation: show 1s ease;
+}
+
+@keyframes show {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.greeting h2 {
+    color: #ffc3df;
+    font-size: 27px;
+}
+
+.message {
+    line-height: 1.9;
+    font-size: 16px;
+    color: #fff0f7;
+    white-space: pre-wrap;
+}
+
+.signature {
+    color: #ffb6d5;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div style="font-size:35px">🎀 💗 ✨</div>
+
+    <h1>Happy New Year</h1>
+
+    <div class="year">2027</div>
+
+    <p>A Little Surprise For Someone Special 💝</p>
+
+    <input id="friend" placeholder="Enter your friend's name">
+
+    <textarea id="custom"
+    placeholder="Write your own special message (optional)..."></textarea>
+
+    <button onclick="openCard()">Open Your Surprise 💌</button>
+
+    <div class="greeting" id="greeting">
+
+        <div style="font-size:55px;margin:15px">💗🌸💗</div>
+
+        <h2>Happy New Year, <span id="friendName"></span>!</h2>
+
+        <div class="message" id="message"></div>
+
+        <div class="signature">
+            Stay Happy, Stay Beautiful! 🌷<br>
+            Your Friend Forever 💕
+        </div>
+
+        <div style="font-size:30px;margin-top:20px">
+            🦋 ✨ 🎀
+        </div>
+
+        <button onclick="shareCard()">Share 💌</button>
+
+    </div>
+
+</div>
+
+<script>
+
+function openCard() {
+
+    let name = document.getElementById("friend").value.trim();
+
+    let custom = document.getElementById("custom").value.trim();
+
+    document.getElementById("friendName").innerText =
+        name || "Beautiful Friend";
+
+    let defaultMessage =
+        "May this New Year bring endless happiness, " +
+        "beautiful memories and countless reasons to smile. 🌸\n\n" +
+        "Thank you for being such a lovely friend. " +
+        "I hope your dreams come true and your life " +
+        "is always filled with love, laughter and success. 💗\n\n" +
+        "Never stop smiling because your smile makes " +
+        "the world a little brighter! 🦋";
+
+    document.getElementById("message").innerText =
+        custom || defaultMessage;
+
+    document.getElementById("greeting").style.display = "block";
+
+    document.getElementById("greeting").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+async function shareCard() {
+
+    let text =
+        "Happy New Year 2027 💗\n\n" +
+        document.getElementById("friendName").innerText +
+        "\n\n" +
+        document.getElementById("message").innerText;
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "Happy New Year 2027 💗",
+                text: text
+            });
+        } catch(e) {}
+    } else {
+        await navigator.clipboard.writeText(text);
+        alert("Greeting copied! 💕");
+    }
+}
+
+// Floating hearts
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["💗","💕","✨","🌸","🦋"][
+        Math.floor(Math.random()*5)
+    ];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*20) + "px";
+    heart.style.animationDuration = (5 + Math.random()*5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
